@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Fresh Factory | Healthy &amp; Organic Cafe, Lucknow</title>
+  <meta name="description" content="Lucknow's premium healthy cafe in Gomti Nagar. Organic food, cold-pressed juices, and nourishing bowls crafted with love." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- React + Babel for JSX -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // ── DATA ──────────────────────────────────────────────────
+    const menuData = {
+      "All-Day Breakfast": [
+        { icon: "fa-bread-slice", name: "Sourdough Avocado Smash", price: "₹280", desc: "Toasted artisanal sourdough topped with seasoned avocado mash, organic feta, pumpkin seeds, and chili flakes.", tag: "Vegan Option", tagIcon: "fa-seedling", kcal: "320 kcal" },
+        { icon: "fa-egg", name: "Shakshuka Bowl", price: "₹310", desc: "Farm-fresh eggs poached in a rich tomato-pepper sauce, served with whole wheat pita and house-made labneh.", tag: "High Protein", tagIcon: "fa-bolt", kcal: "390 kcal" },
+        { icon: "fa-pancakes", name: "Oat & Banana Pancakes", price: "₹220", desc: "Fluffy gluten-free pancakes made with oat flour, ripe banana, and almond milk. Topped with fresh berries & honey.", tag: "Gluten Free", tagIcon: "fa-circle-check", kcal: "310 kcal" },
+      ],
+      "Nourish Bowls": [
+        { icon: "fa-bowl-food", name: "Mediterranean Buddha Bowl", price: "₹360", desc: "Warm quinoa, organic hummus, roasted chickpeas, cucumber-tomato salad, olives, and a rich lemon tahini dressing.", tag: "Gluten Free", tagIcon: "fa-circle-check", kcal: "410 kcal" },
+        { icon: "fa-bowl-salad", name: "Signature Avocado & Quinoa Bowl", price: "₹340", desc: "Crispy organic quinoa, freshly mashed avocado, heirloom cherry tomatoes, and house-made microgreen dressing.", tag: "Best Seller", tagIcon: "fa-star", kcal: "380 kcal" },
+        { icon: "fa-leaf", name: "Asian Greens Power Bowl", price: "₹320", desc: "Brown rice, edamame, shredded purple cabbage, sesame-ginger tofu, and a miso-tahini glaze.", tag: "Vegan", tagIcon: "fa-seedling", kcal: "360 kcal" },
+      ],
+      "Cold-Pressed Elixirs": [
+        { icon: "fa-glass-water", name: "Green Detox Elixir", price: "₹190", desc: "Pure cold-pressed green apple, celery, cucumber, kale, ginger, and fresh key lime juice. No added water or sugar.", tag: "Energy Booster", tagIcon: "fa-bolt", kcal: "95 kcal" },
+        { icon: "fa-lemon", name: "Citrus Sunrise Boost", price: "₹170", desc: "Orange, carrot, turmeric, ginger, and a hint of black pepper — your daily immunity shot, amplified.", tag: "Immunity", tagIcon: "fa-heart", kcal: "110 kcal" },
+        { icon: "fa-droplet", name: "Beet & Berry Revive", price: "₹200", desc: "Cold-pressed beetroot, blueberry, pomegranate, and lemon. Nature's most powerful antioxidant blend.", tag: "Antioxidant", tagIcon: "fa-seedling", kcal: "130 kcal" },
+      ],
+    };
+
+    // ── COMPONENTS ────────────────────────────────────────────
+
+    function Header() {
+      const [menuOpen, setMenuOpen] = useState(false);
+      return (
+        <header className="header">
+          <div className="logo">
+            <span className="logo-icon"><i className="fa-solid fa-leaf"></i></span>
+            <span className="logo-text">the fresh<span>factory</span></span>
+          </div>
+          <nav className={`nav ${menuOpen ? "open" : ""}`}>
+            <a href="#home" className="active" onClick={() => setMenuOpen(false)}>Home</a>
+            <a href="#about" onClick={() => setMenuOpen(false)}>Our Philosophy</a>
+            <a href="#menu" onClick={() => setMenuOpen(false)}>Digital Menu</a>
+            <a href="#reserve" onClick={() => setMenuOpen(false)}>Book a Table</a>
+          </nav>
+          <div className="header-cta">
+            <a href="#menu" className="btn btn-outline">View Menu</a>
+          </div>
+          <button className="nav-hamburger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+            <i className={`fa-solid ${menuOpen ? "fa-xmark" : "fa-bars"}`}></i>
+          </button>
+        </header>
+      );
+    }
+
+    function Hero() {
+      return (
+        <section id="home" className="hero">
+          <div className="hero-content">
+            <span className="badge"><i className="fa-solid fa-sparkles"></i> Lucknow's Premium Healthy Cafe</span>
+            <h1>Nourish Your Body, <br />Delight Your <span>Senses.</span></h1>
+            <p>Crafting vibrant, nutrient-dense culinary masterpieces in Gomti Nagar. From artisanal avocado toasts to organic detox cold-presses, experience healthy eating redefined.</p>
+            <div className="hero-actions">
+              <a href="#reserve" className="btn btn-primary">Reserve a Table <i className="fa-solid fa-arrow-right"></i></a>
+              <a href="#menu" className="btn btn-secondary">Explore Menu</a>
+            </div>
+            <div className="hero-stats">
+              <div className="stat-item"><h3>100%</h3><p>Organic Ingredients</p></div>
+              <div className="stat-divider"></div>
+              <div className="stat-item"><h3>4.8★</h3><p>Google Rating</p></div>
+              <div className="stat-divider"></div>
+              <div className="stat-item"><h3>Gomti Nagar</h3><p>Lucknow, UP</p></div>
+            </div>
+          </div>
+          <div className="hero-visual">
+            <div className="main-circle">
+              <div className="organic-card">
+                <span className="card-badge">Best Seller</span>
+                <div className="card-icon"><i className="fa-solid fa-bowl-salad"></i></div>
+                <h3>Signature Avocado &amp; Quinoa Bowl</h3>
+                <p>Crispy organic quinoa, freshly mashed avocado, heirloom cherry tomatoes, and house-made microgreen dressing.</p>
+                <div className="card-footer">
+                  <span className="price">₹340</span>
+                  <span className="rating"><i className="fa-solid fa-star"></i> 4.9</span>
+                </div>
+              </div>
+            </div>
+            <div className="floating-badge badge-1"><i className="fa-solid fa-seedling"></i> Zero Preservatives</div>
+            <div className="floating-badge badge-2"><i className="fa-solid fa-heart"></i> Cold-Pressed Juices</div>
+          </div>
+        </section>
+      );
+    }
+
+    function About() {
+      return (
+        <section id="about" className="about">
+          <div className="about-grid">
+            <div className="about-visual">
+              <div className="grid-images">
+                <div className="grid-box img-1">
+                  <i className="fa-solid fa-wand-magic-sparkles"></i>
+                  <h4>Crafted with Love</h4>
+                </div>
+                <div className="grid-box img-2">
+                  <i className="fa-solid fa-wheat-awn"></i>
+                  <h4>Locally Sourced</h4>
+                </div>
+              </div>
+            </div>
+            <div className="about-content">
+              <span className="section-title">Our Philosophy</span>
+              <h2>Why Choose The Fresh Factory?</h2>
+              <p>We believe food should do more than just satisfy hunger—it should revitalize you. We partner with local farmers across Uttar Pradesh to bring organic, pesticide-free produce straight to your table in Gomti Nagar.</p>
+              <ul className="perk-list">
+                {[
+                  { title: "Zero Refined Sugar:", desc: "We exclusively use wild forest honey, organic dates, and pure maple syrup." },
+                  { title: "Mindfully Crafted:", desc: "Every bowl, toast, and juice is curated by professional nutritionists for perfect macros." },
+                  { title: "Aesthetic Hangout:", desc: "A tranquil, plant-filled atmosphere designed to let you work, unwind, or socialize in peace." },
+                ].map((p, i) => (
+                  <li key={i}>
+                    <div className="perk-icon"><i className="fa-solid fa-check"></i></div>
+                    <div className="perk-text"><strong>{p.title}</strong> {p.desc}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function MenuCard({ item }) {
+      return (
+        <div className="menu-card">
+          <div className="menu-img-placeholder">
+            <i className={`fa-solid ${item.icon}`}></i>
+          </div>
+          <div className="menu-details">
+            <div className="menu-title-row">
+              <h3>{item.name}</h3>
+              <span className="menu-price">{item.price}</span>
+            </div>
+            <p>{item.desc}</p>
+            <div className="menu-meta">
+              <span className="tag"><i className={`fa-solid ${item.tagIcon}`}></i> {item.tag}</span>
+              <span className="calories">{item.kcal}</span>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function Menu() {
+      const categories = Object.keys(menuData);
+      const [active, setActive] = useState(categories[0]);
+      return (
+        <section id="menu" className="menu">
+          <div className="menu-header">
+            <span className="section-title">Vibrant &amp; Wholesome</span>
+            <h2>On the Menu</h2>
+            <p>Hand-picked favorites designed to leave you feeling energized and refreshed.</p>
+          </div>
+          <div className="menu-categories">
+            {categories.map(cat => (
+              <button
+                key={cat}
+                className={`menu-tab ${active === cat ? "active" : ""}`}
+                onClick={() => setActive(cat)}
+              >{cat}</button>
+            ))}
+          </div>
+          <div className="menu-grid">
+            {menuData[active].map((item, i) => <MenuCard key={i} item={item} />)}
+          </div>
+        </section>
+      );
+    }
+
+    function Reserve() {
+      const [submitted, setSubmitted] = useState(false);
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        setSubmitted(true);
+        setTimeout(() => setSubmitted(false), 4000);
+      };
+      return (
+        <section id="reserve" className="reserve">
+          <div className="reserve-container">
+            <div className="reserve-info">
+              <h2>Escape the Chaos. <br />Book Your Table.</h2>
+              <p>Planning a business meeting, a peaceful work session, or a brunch with friends? Lock in your preferred spot at our Gomti Nagar oasis.</p>
+              <div className="contact-details">
+                {[
+                  { icon: "fa-location-dot", text: "Kisan Bazaar, Gomti Nagar, Lucknow, UP" },
+                  { icon: "fa-phone", text: "+91 98765 43210 (For group inquiries)" },
+                  { icon: "fa-clock", text: "Open Daily: 8:00 AM – 11:00 PM" },
+                ].map((c, i) => (
+                  <div className="contact-item" key={i}>
+                    <div className="icon"><i className={`fa-solid ${c.icon}`}></i></div>
+                    <p>{c.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="reserve-form-container">
+              {submitted ? (
+                <div className="booking-success">
+                  <i className="fa-solid fa-circle-check"></i>
+                  <h3>Table Booked!</h3>
+                  <p>We'll see you soon. A confirmation has been noted. 🌿</p>
+                </div>
+              ) : (
+                <form className="reserve-form" onSubmit={handleSubmit}>
+                  <h3>Table Reservation</h3>
+                  <div className="form-group">
+                    <label htmlFor="name">Your Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required />
+                  </div>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="date">Date</label>
+                      <input type="date" id="date" required />
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="time">Time</label>
+                      <input type="time" id="time" required />
+                    </div>
+                  </div>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="guests">Guests</label>
+                      <select id="guests">
+                        <option>1 Guest</option>
+                        <option defaultValue>2 Guests</option>
+                        <option>3 Guests</option>
+                        <option>4 Guests</option>
+                        <option>5+ Guests</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="submit" className="btn btn-primary btn-block">Confirm Booking</button>
+                </form>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Footer() {
+      return (
+        <footer className="footer">
+          <div className="footer-content">
+            <div className="footer-brand">
+              <div className="logo">
+                <span className="logo-icon"><i className="fa-solid fa-leaf"></i></span>
+                <span className="logo-text">the fresh<span>factory</span></span>
+              </div>
+              <p>Nourishing bodies, cultivating mindfulness, and supporting local organic farming across Uttar Pradesh.</p>
+            </div>
+            <div className="footer-links">
+              <h4>Quick Links</h4>
+              <a href="#home">Home</a>
+              <a href="#about">Philosophy</a>
+              <a href="#menu">Digital Menu</a>
+              <a href="#reserve">Book Table</a>
+            </div>
+            <div className="footer-social">
+              <h4>Follow Our Journey</h4>
+              <div className="social-icons">
+                <a href="https://instagram.com/thefreshfactoryindia" target="_blank" rel="noopener"><i className="fa-brands fa-instagram"></i></a>
+                <a href="#"><i className="fa-brands fa-facebook"></i></a>
+                <a href="#"><i className="fa-solid fa-envelope"></i></a>
+              </div>
+              <span className="insta-tag">@thefreshfactoryindia</span>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <p>&copy; 2026 The Fresh Factory. Crafted with ♥ for Lucknow's healthy community.</p>
+          </div>
+        </footer>
+      );
+    }
+
+    function App() {
+      return (
+        <>
+          <Header />
+          <Hero />
+          <About />
+          <Menu />
+          <Reserve />
+          <Footer />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
